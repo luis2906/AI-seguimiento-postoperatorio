@@ -5,3 +5,16 @@
 # Python bytecode cache
 __pycache__/
 *.pyc
+
+# Local environment and runtime data
+.venv/
+.env
+data/
+.pytest_cache/
+coverage.xml
+
+# Next.js frontend artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/out/

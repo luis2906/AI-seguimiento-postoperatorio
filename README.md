@@ -182,3 +182,67 @@ ninguna finalidad clínica, diagnóstica ni asistencial fuera de este reto.
 ## Contacto
 
 communications@sourcemeridian.com
+
+---
+
+## Arranque inicial del proyecto
+
+Este repositorio ya incluye una base en Python con FastAPI, ChromaDB y un frontend en Next.js + React.
+
+### Requisitos
+
+- Python 3.12
+- `pip`
+
+### Instalación
+
+```bash
+cd "ParticipantArtifacts"
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Levantar el backend
+
+```bash
+cd backend
+uvicorn app.main:app --reload
+```
+
+### Levantar el frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Ingestar el corpus base
+
+```bash
+cd backend
+python -m scripts.ingest_dataset
+```
+
+El frontend expone la carga y eliminación de documentos sobre ChromaDB, y la interfaz de llamada usa el backend para simular turnos clínicos.
+
+### Con Docker
+
+```bash
+make up
+```
+
+O, si prefieres llamarlo directo:
+
+```bash
+docker compose up --build
+```
+
+Comandos útiles:
+
+```bash
+make ingest
+make logs
+make down
+```
